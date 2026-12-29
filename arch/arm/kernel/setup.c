@@ -1110,7 +1110,7 @@ static int c_show(struct seq_file *m, void *v)
 	int i;
 
 	seq_printf(m, "Processor\t: %s rev %d (%s)\n",
-		   cpu_name, read_cpuid_id() & 15, elf_platform);
+		   cpu_name, 1, elf_platform); // 801 is rev 1, 800 is rev 0
 
 #if defined(CONFIG_SMP)
 	for_each_present_cpu(i) {
@@ -1156,7 +1156,7 @@ static int c_show(struct seq_file *m, void *v)
 		seq_printf(m, "CPU part\t: 0x%03x\n",
 			   (read_cpuid_id() >> 4) & 0xfff);
 	}
-	seq_printf(m, "CPU revision\t: %d\n", read_cpuid_id() & 15);
+	seq_printf(m, "CPU revision\t: %d\n", 1);
 
 	seq_puts(m, "\n");
 
