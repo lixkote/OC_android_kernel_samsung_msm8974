@@ -14,6 +14,7 @@
 #include <linux/spinlock.h>
 #include <linux/sys_soc.h>
 #include <linux/err.h>
+#include <linux/cred.h>
 
 static DEFINE_IDA(soc_ida);
 static DEFINE_SPINLOCK(soc_lock);
@@ -78,6 +79,9 @@ static ssize_t soc_info_get(struct device *dev,
 		return sprintf(buf, "%s\n", soc_dev->attr->family);
 	if (attr == &dev_attr_revision)
 		return sprintf(buf, "%s\n", soc_dev->attr->revision);
+	// 801 for apps, same as in socinfo
+	if (attr == &dev_attr_soc_id && current_uid() >= 10000)
+		return sprintf(buf, "194\n");
 	if (attr == &dev_attr_soc_id)
 		return sprintf(buf, "%s\n", soc_dev->attr->soc_id);
 

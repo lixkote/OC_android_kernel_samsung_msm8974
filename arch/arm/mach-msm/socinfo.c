@@ -24,6 +24,7 @@
 #include <linux/string.h>
 #include <linux/sysdev.h>
 #include <linux/types.h>
+#include <linux/cred.h>
 
 #include <asm/mach-types.h>
 #include <asm/system_misc.h>
@@ -484,8 +485,9 @@ static char *msm_read_hardware_id(void)
 		goto err_path;
 
 	string_generated = true;
-	return strncat(msm_soc_str, cpu_of_id[socinfo->v1.id].soc_id_string,
-			sizeof(msm_soc_str) - strlen(msm_soc_str));
+	// this is what cpuinfo really shows, not the machine name
+	return strncat(msm_soc_str, "MSM8974PRO-AC",
+			sizeof(msm_soc_str) - strlen(msm_soc_str) - 1);
 err_path:
 	return "UNKNOWN SOC TYPE";
 }
@@ -635,6 +637,10 @@ socinfo_show_id(struct sys_device *dev,
 		pr_err("%s: No socinfo found!\n", __func__);
 		return 0;
 	}
+
+	// apps get the 801 id, system blobs still see the real one
+	if (current_uid() >= 10000)
+		return snprintf(buf, PAGE_SIZE, "194\n");
 
 	return snprintf(buf, PAGE_SIZE, "%u\n", socinfo_get_id());
 }
