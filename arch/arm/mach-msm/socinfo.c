@@ -25,6 +25,7 @@
 #include <linux/sysdev.h>
 #include <linux/types.h>
 #include <linux/cred.h>
+#include <linux/sched.h>
 
 #include <asm/mach-types.h>
 #include <asm/system_misc.h>

@@ -15,6 +15,7 @@
 #include <linux/sys_soc.h>
 #include <linux/err.h>
 #include <linux/cred.h>
+#include <linux/sched.h>
 
 static DEFINE_IDA(soc_ida);
 static DEFINE_SPINLOCK(soc_lock);
